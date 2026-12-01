@@ -4174,10 +4174,41 @@ atq
 
 **EXPECTED OUTPUT:**
 
+<img width="400" alt="image" src="https://github.com/user-attachments/assets/d1efbd7f-d39f-4aa8-8e92-417a67619444" />
+
+* My screen is **empty** because there are no **pending jobs** waiting in the queue right now.
 
 ---
 
-* **`atrm` (At Remove):** Deletes a **scheduled job** if you change your mind.
+**How will it look if there is a pending job?**
+
+Since I had no **pending** jobs, I scheduled a sample task using the **`at`** command:
+I scheduled a simple job that will automatically create a file named **`demo.txt`** after **10 minutes**. You can practice this too—just run the command below, type the task inside the `at>` prompt, and press **`Ctrl + D`** to save:
+
+---
+
+* **Step 1 (Set Timer):** `at now + 10 minutes`
+
+* **Step 2 (Inside `at>` prompt):** `touch /home/<your_user_name>/demo.txt` *(then press `Ctrl + D`)*
+
+---
+
+```bash
+at now + 10 minutes
+```
+```bash
+touch /home/<your_user_name>/demo.txt
+```
+
+**EXAMPLE OUTPUT:**
+
+<img width="400" alt="Screenshot 2026-12-01 132200" src="https://github.com/user-attachments/assets/3b9add47-cbb4-4a09-9f9c-d54f9e68bc32" />
+
+* You can clearly see that the **job** has been scheduled **(`job 8`)**, and when I ran the `atq` command, it displayed my **pending** job in the queue.
+
+---
+
+* **`atrm` (At Remove):** Deletes a **scheduled job** if you change your mind or no longer need it.
 
 **SYNTAX:**
 
@@ -4185,40 +4216,48 @@ atq
 or 
 * `sudo atrm <Job_Id>`
 
+---
+
 **EXAMPLE:**
 
-* `atrm 1`
+* `atrm 8`
 or
-* `sudo atrm 1`
+* `sudo atrm 8`
+
+---
  
 ```bash
-atrm 1
+atrm 8
 ```
 ```bash
-sudo atrm 1
+sudo atrm 8
 ```
 
-**NOTE:**
-
-* If you have already given the root permission, then sudo is not required, you can type only `atrm <Job_Id>. I added both above only to understand to you.
-
-**EXPECTED OUTPUT:**
-
+**NOTE:** If you are deleting a job that you created **yourself**, `sudo` is **not required**—you can simply run `atrm <Job_ID>`. You only need `sudo atrm <Job_ID>` when deleting a job created by **another user** or `root`.
 
 ---
 
+**EXPECTED OUTPUT:**
+
+<img width="400" alt="Screenshot 2026-12-01 132239" src="https://github.com/user-attachments/assets/e4821a8d-164d-4cd7-9c16-edc09c2cc0eb" />
+
+* You can clearly see the **green active (running) status**, which proves that the `atd` service is up and running properly.
+
+---
 
 **Important Check: The `atd` Background Service**
 
-For your `at` jobs, to work, the background scheduler service (called **`atd`**) must be **running**. If your scheduled tasks are **not running** on time, use these commands:
+For your `at` jobs to work, the background scheduler service (called **`atd`**) must be **running**. If your scheduled tasks are **not running** on time, use these commands:
 
 * **To Check if it is running:** `sudo systemctl status atd`
 
 ```bash
-sudo systemctl status std
+sudo systemctl status atd
 ```
 
-**EXAMPLE OUTPUT:**
+**EXPECTED OUTPUT:**
+
+<img width="400" alt="image" src="https://github.com/user-attachments/assets/84ca1950-08d4-4832-9a70-6426b8edf3fb" />
 
 ---
 
@@ -4235,16 +4274,17 @@ sudo systemctl start atd
 ```bash
 sudo systemctl enable atd
 ```
-
 ---
 
-**Troubleshooting: Avoiding the **Garbled time** Error**
+**Troubleshooting: Avoiding the **`Garbled time`** Error**
 
 **The Problem & Error:** 
 
 <img width="400" alt="image" src="https://github.com/user-attachments/assets/66075d79-e00c-4e23-b889-6dd1af4d45c2" />
 
-If you add **seconds** to your time (like `at 07:08:00`). Linux shows an error of **garbled time** syntax error.
+---
+
+If you add **seconds** to your time (like `at 07:08:00`). Linux shows an error of **`Garbled time`** syntax error.
 
 **The Reason:** The `at` command only reads **hours and minutes** (**HH:MM**). It does not understand **seconds**.
 
@@ -4252,7 +4292,7 @@ If you add **seconds** to your time (like `at 07:08:00`). Linux shows an error o
 
 <img width="400" alt="image" src="https://github.com/user-attachments/assets/912f5018-a038-4031-ad2b-f9b408cc8935" />
 
-You can clearly see that the command has executed properly without any error and it shows it's prompt `at>`. As, i cleared above, the warning error is completely common and normal while we execute the command.
+* You can clearly see that the command executed properly without any **errors** and opened the **`at>` prompt**. As I explained above, the **warning message** is completely normal when running this command.
 
 ---
 
@@ -4446,6 +4486,10 @@ While `>` sends output out into a **file**, the less-than sign (`<`) feeds data 
 
 * `cat < my_file`
 
+```bash
+cat < my_file
+```
+
 **EXPECTED OUTPUT:**
 
 <img width="400" alt="image" src="https://github.com/user-attachments/assets/cbc4cd6e-0769-4bda-8e94-88bb179891fc" />
@@ -4462,6 +4506,10 @@ While `>` sends output out into a **file**, the less-than sign (`<`) feeds data 
 **EXAMPLE:**
 
 * `sort < file.txt`
+
+```bash
+sort < file.txt
+```
 
 **EXPECTED OUTPUT:**
 
@@ -4495,6 +4543,10 @@ Normally, a single `>` only saves **successful outputs** into a file. If a comma
 
 * `ls my_file 2> errors.txt`
 
+```bash
+ls my_file 2> errors.txt
+```
+
 **EXPECTED OUTPUT:**
 
 <img width="400" alt="image" src="https://github.com/user-attachments/assets/64af2b7e-aef7-46ea-b16c-0b55be30c385" />
@@ -4512,6 +4564,10 @@ Normally, a single `>` only saves **successful outputs** into a file. If a comma
 **EXAMPLE:**
 
 * `ls new_file 2> error.file`
+
+```bash
+ls new_file 2> error.file
+```
 
 **EXPECTED OUTPUT:**
 
@@ -4534,6 +4590,10 @@ Normally, a single `>` only saves **successful outputs** into a file. If a comma
 **EXAMPLE:** 
 
 * `ls new_fake_file 2>> error.file`
+
+```bash
+ls new_fake_file 2>> error.file
+```
  
 **EXPECTED OUTPUT:**
 
@@ -4575,6 +4635,10 @@ Here are the 2 **easiest** examples to remember: **(Beginner Level)**
 
 (When searching the whole computer, Linux shows many **Permission denied** errors for locked folders. Adding `2>/dev/null` hides all those **errors** and shows only your file).
 
+```bash
+find / -name "file.txt" 2>/dev/null
+```
+
 **EXPECTED OUTPUT:**
 
 * **Error without `2>/dev/null`:**
@@ -4602,6 +4666,10 @@ Here are the 2 **easiest** examples to remember: **(Beginner Level)**
 **EXAMPLE:**
 
 * `ls FILE 2>/dev/null`
+
+```bash
+ls FILE 2>/dev/null
+```
 
 **EXPECTED OUTPUT:**
 
