@@ -3981,7 +3981,7 @@ When you run the `at` command with a time, your **terminal changes** into a spec
 
 **Easy Steps to Schedule a `Job`:**
 
-**1**. **Set the Time:** Type the `at` command with your desired time (**for example:** at `11:30` PM) and press `Enter`.
+**1**. **Set the Time:** Type the `at` command with your desired time (**for example:** `at 11:30` PM) and press `Enter`.
 
 **2**. **Type Your Command:** The terminal screen will change to an `at>` prompt. Now, type the full path of your script or command (**for example:** `sh /home/harsh/scripts/backup.sh`) and press **Enter**.
 
