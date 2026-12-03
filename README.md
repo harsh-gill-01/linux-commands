@@ -3979,6 +3979,24 @@ When you run the `at` command with a time, your **terminal changes** into a spec
 
 * `at <TIME> <DATE>`
 
+* You can also write only time as well as only date, according to your requirement.
+
+**EXAMPLE:**
+
+* `at 2:05 5dec`
+
+```bash
+at 2:05 5dec
+```
+
+**EXAMPLE OUTPUT:**
+
+<img width="400" alt="image" src="https://github.com/user-attachments/assets/361cb8a6-590a-4ea5-ba93-8f822c9a6809" />
+
+* You can see that it has successfully taken our command `at 2:05 5dec` and opened the `at>` prompt without any error.
+
+---
+
 **Easy Steps to Schedule a `Job`:**
 
 **1**. **Set the Time:** Type the `at` command with your desired time (**for example:** `at 11:30` PM) and press `Enter`.
@@ -3986,6 +4004,8 @@ When you run the `at` command with a time, your **terminal changes** into a spec
 **2**. **Type Your Command:** The terminal screen will change to an `at>` prompt. Now, type the full path of your script or command (**for example:** `sh /home/harsh/scripts/backup.sh`) and press **Enter**.
 
 **3**. **Save and Exit:** Press `Ctrl + D` on your keyboard to **save and exit**. Linux will confirm your alarm with a message like `job 1` at `Thu Oct 15 23:30:00 2026`.
+
+---
 
 **Flexible Time Formats (Natural English)**
 
@@ -4005,7 +4025,7 @@ The `at` command is very smart and understands simple **English time** words. He
 
 Once the `at>` prompt opens, you can type either a direct **Linux command** or the full path of a **script file**.
 
-**1**. Running a Direct Command (Best for Quick Testing)
+**1**. Running a Direct Command (Best for **Quick Testing**)
 
 **SYNTAX:** 
 
@@ -4016,6 +4036,18 @@ Once the `at>` prompt opens, you can type either a direct **Linux command** or t
 * `touch /home/harsh/Desktop/test_done.txt`
 
 (This will automatically create a file named test_done.txt on your Desktop at the set time).
+
+```bash
+touch /home/harsh/Desktop/test_done.txt
+```
+
+**EXPECTED OUTPUT:**
+
+<img width="400" alt="image" src="https://github.com/user-attachments/assets/0e4c66ab-ee8e-4d38-a565-1c37add64a07" />
+
+* You can clearly see that the file test_done.txt has been successfully created in the Desktop folder. I used `at now` only to show you. If I scheduled it to 2-5 minutes, then I would have to wait. At the end, I used now only to show you instantly.
+
+---
 
 **2**. Running a Script File (**Real-World Use**)
 
