@@ -4043,9 +4043,9 @@ touch /home/harsh/Desktop/test_done.txt
 
 **EXPECTED OUTPUT:**
 
-<img width="400" alt="image" src="https://github.com/user-attachments/assets/0e4c66ab-ee8e-4d38-a565-1c37add64a07" />
+<img width="700" height="310" alt="image" src="https://github.com/user-attachments/assets/70eaccda-a670-4d38-9c49-d52f08b87c43" />
 
-* You can clearly see that the file test_done.txt has been successfully created in the Desktop folder. I used `at now` only to show you. If I scheduled it to 2-5 minutes, then I would have to wait. At the end, I used now only to show you instantly.
+* You can clearly see that the file `test_done.txt` has been successfully **scheduled**. 
 
 ---
 
@@ -4061,17 +4061,33 @@ touch /home/harsh/Desktop/test_done.txt
 or
 * `python3 /home/harsh/app.py`
 
+```bash
+bash /home/<your_user_name>/scripts/backup.sh
+```
+```bash
+python3 /home/<your_user_name>/app.py
+```
+---
+
 **Important Rule:** Always Use the Full Path!
 
 **Why Always Full Path?** Because `at` runs quietly in the **background**, it does not know which folder you are looking at. If you do not give the full path (**starting with `/home/...`**), you will not know where your file was created or saved.
 
 **Quick Tip:** To find the exact full path of your current folder, just run the `pwd` command in your terminal.
 
+---
+
 **EXAMPLE OUTPUT:**
 
+<img width="400" alt="image" src="https://github.com/user-attachments/assets/4ea4311e-08d2-42f6-aff6-9114745cc03e" />
 
+* You can see that it has scheduled our script.
 
+**NOTE:**
 
+* You will learn all this better when you shall learn shell scripting. The above examples are only for normal practice.
+
+---
 
 **SCHEDULING A SCRIPT FILE (at + Scripts)** (**An overview**)
 
@@ -4079,9 +4095,11 @@ In real-world IT jobs, engineers use at to run script files (like **`.sh` Bash s
 
 **SYNTAX:**
 
-* `bash <full_path_to_script>` (for .sh files)
+* `bash <full_path_to_script>` (for `.sh` files)
   
-* `python3 <full_path_to_script>` (for .py files)
+* `python3 <full_path_to_script>` (for `.py` files)
+
+---
 
 **EXAMPLE:** Inside `at>` Prompt
 
@@ -4095,7 +4113,7 @@ In real-world IT jobs, engineers use at to run script files (like **`.sh` Bash s
 
 **2**. **Mention the Runner Tool:** Always write bash (or `sh`) before a **shell script**, and **python3** before a Python script so Linux knows how to run it. 
 
-(**Tip:** If you already gave execute permission using `chmod +x`, you can type the path directly without bash).
+(**Tip:** If you already gave execute permission using `chmod +x`, you can type the path directly without `bash`).
 
 **3**. **No User Input Prompts:** Since at runs quietly in the **background**, make sure your script does not pause to ask **"Are you sure? (Y/N)"** on the screen, or it will get stuck.
 
@@ -4111,15 +4129,19 @@ Let's create a small sample script and schedule it to run automatically after **
 
 **Step 3 (Verify the Result):** Wait for `1 minute`, then run **`cat /home/harsh/backup_log.txt`**. You will see the **success message with the exact date and time!**
 
+---
+
 **SYNTAX:**
 
-* `echo `echo "Backup done at $(date)" >> /home/<your_loggedin_name>/backup_log.txt > /home/<your_loggedin_name>/backup.sh`
+* `echo 'echo "Backup done at $(date)" >> /home/<your_loggedin_name>/backup_log.txt' > /home/<your_loggedin_name>/backup.sh`
 
 * `at now + <minute>`
 
 * `bash /home/<your_loggedin_name>/backup.sh`
 
 * `cat /home/<your_loggedin_name>/backup_log.txt`
+
+---
 
 **EXAMPLE:**
 
@@ -4130,6 +4152,8 @@ Let's create a small sample script and schedule it to run automatically after **
 * `bash /home/harsh/backup.sh`
 
 * `cat /home/harsh/backup_log.txt`
+
+---
 
 ```bash
 echo 'echo "Backup done at $(date)" >> /home/harsh/backup_log.txt' > /home/harsh/backup.sh
@@ -4144,9 +4168,13 @@ bash /home/harsh/backup.sh
 cat /home/harsh/backup_log.txt
 ```
 
+---
+
 **EXPECTED OUTPUT:**
 
 <img width="400" alt="image" src="https://github.com/user-attachments/assets/158ccfd0-9f77-4a44-a07c-d84265511242" />
+
+---
 
 **Step-by-Step Explanation of What Happened:**
 
@@ -4158,9 +4186,13 @@ cat /home/harsh/backup_log.txt
 
 **Checking the Result:** After waiting for `1 minute`, we ran `cat /home/harsh/backup_log.txt`. The message **Backup done at `Tue Nov 24 05:34:00 AM UTC 2026`** appeared on the screen, proving that Linux ran our script automatically right on time!
 
+---
+
 **Note on Job Numbers (`job 3`):** 
 
 Linux gives a **unique serial number** to every `at` task. Even if **old jobs** are finished or deleted, the counter keeps moving forward (like `job 1`, `job 2`, `job 3`), which is completely normal.
+
+---
 
 **What did the script actually do?**
 
@@ -4170,11 +4202,15 @@ At the exact scheduled time (`05:34:00`), the script checked the **system clock*
 
 Since this is just a **practice demo**, the script did not perform a real **heavy backup**—it simply created a **log file** and wrote a confirmation message with the exact time to prove that the `at` scheduler worked!
 
+---
+
 **Verifying the Script & Log Files (`ls` & `cat`)**
 
 **EXPECTED OUTPUT:**
 
 <img width="400" alt="image" src="https://github.com/user-attachments/assets/4648ce5a-7afa-4ce8-b2d7-a4c1d6195158" />
+
+---
 
 **Checking the Files (`ls`):** Running `ls` shows that both files (`backup.sh` and `backup_log.txt`) are now present in our **home folder**. Note that `backup_log.txt` was created automatically by our **script** when the timer went off.
 
