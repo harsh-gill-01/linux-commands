@@ -3753,9 +3753,23 @@ sudo shutdown -c
 
 # USER MANAGEMENT IN LINUX (USER CREATION):
 
-Linux is a multi-user system, meaning multiple users can log in and interact with the system simultaneously. Managing users efficiently is critical for system security and access control.
+Linux is a **multi-user system**, meaning multiple users can log in and interact with the **system** simultaneously. Managing users efficiently is critical for system **security** and access control.
 
 **COMMANDS:**
+
+* **`cut -d: -f1 /etc/passwd`** - It extracts only the **first column** (the **username**) from the `/etc/passwd` file and displays it as a simple list (e.g., `root`, `harsh`, etc.). All the users information is saved in the `/etc/passwd` file.
+
+```bash
+cut -d: -f1 /etc/passwd
+```
+
+**EXPECTED OUTPUT:**
+
+<img width="400" alt="image" src="https://github.com/user-attachments/assets/d0814b7e-eeec-4857-a097-ec0d6d4f7989" />
+
+* You can see all the usernames of the system.
+
+---
 
 * **`sudo useradd`** - It easily creates a new user with a home folder and a password. Always use this method—it is the most secure and the best option.
 
@@ -3773,25 +3787,28 @@ sudo useradd alice
 
 **EXPECTED OUTPUT:**
 
-<img width="400" alt="image" src="https://github.com/user-attachments/assets/482b24b0-7a52-4ae4-bfac-48437d5a2258" />
+<img width="400" alt="image" src="https://github.com/user-attachments/assets/b33b14bd-abe8-40ce-b335-0de5dabbc549" />
 
+---
 
-**Breakdown Of Screenshot:**
+<img width="400" alt="image" src="https://github.com/user-attachments/assets/85e950b0-a4a5-447d-804a-6eef9bd8bf37" />
 
+* You can clearly see that the user I created with user name alice has been created successfully.
 
+---
 
 * **`sudo adduser`** - It creates only a basic user account. Useful when users need to be created within automation scripts without any interactive prompts.
 
 **SYNTAX:**
 
-* `sudo useradd -m <name>`
+* `sudo adduser -m <name>`
 
 **EXAMPLE:**
 
-* `sudo useradd -m alice`
+* `sudo adduser -m sam`
 
 ```bash
-sudo useradd -m alice
+sudo adduser -m sam
 ```
 
 **EXPECTED OUTPUT:**
@@ -3979,7 +3996,7 @@ When you run the `at` command with a time, your **terminal changes** into a spec
 
 * `at <TIME> <DATE>`
 
-* You can also write only time as well as only date, according to your requirement.
+* You can also write only **time** as well as only **date**, according to your requirement.
 
 **EXAMPLE:**
 
@@ -4041,6 +4058,8 @@ Once the `at>` prompt opens, you can type either a direct **Linux command** or t
 touch /home/harsh/Desktop/test_done.txt
 ```
 
+---
+
 **EXPECTED OUTPUT:**
 
 <img width="700" height="310" alt="image" src="https://github.com/user-attachments/assets/70eaccda-a670-4d38-9c49-d52f08b87c43" />
@@ -4061,6 +4080,8 @@ touch /home/harsh/Desktop/test_done.txt
 or
 * `python3 /home/harsh/app.py`
 
+---
+
 ```bash
 bash /home/<your_user_name>/scripts/backup.sh
 ```
@@ -4073,7 +4094,7 @@ python3 /home/<your_user_name>/app.py
 
 **Why Always Full Path?** Because `at` runs quietly in the **background**, it does not know which folder you are looking at. If you do not give the full path (**starting with `/home/...`**), you will not know where your file was created or saved.
 
-**Quick Tip:** To find the exact full path of your current folder, just run the `pwd` command in your terminal.
+**Quick Tip:** To find the exact full **path** of your current folder, just run the `pwd` command in your terminal.
 
 ---
 
@@ -4092,18 +4113,6 @@ python3 /home/<your_user_name>/app.py
 **SCHEDULING A SCRIPT FILE (at + Scripts)** (**An overview**)
 
 In real-world IT jobs, engineers use at to run script files (like **`.sh` Bash scripts** or **`.py` Python scripts**) that perform big tasks automatically, such as taking **server backups** or **cleaning old logs** at night.
-
-**SYNTAX:**
-
-* `bash <full_path_to_script>` (for `.sh` files)
-  
-* `python3 <full_path_to_script>` (for `.py` files)
-
----
-
-**EXAMPLE:** Inside `at>` Prompt
-
-* `bash /home/harsh/scripts/backup.sh`
 
 ---
 
