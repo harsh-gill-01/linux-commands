@@ -2651,7 +2651,9 @@ cat /etc/os-release
 ---
 
 **MAIN DIFFERENCE:**
+
 * uname -a tells you about the internal Linux Kernel (the engine).
+ 
 * cat /etc/os-release tells you about the external OS Brand (the car model, like Ubuntu).
 
 ---
@@ -2674,6 +2676,7 @@ To understand them easily, think of your favorite Video Game.
 * It moves the code into the RAM and starts using the CPU. Now it is alive and running!
 
 **UNDERSTANDING INFO:**
+
 * **PID (Process ID):** A unique number assigned to every running process (like a roll number).
 * **PPID (Parent Process ID):** The ID of the main program that started this current process.
 * **Owner:** The user account whose permissions are being used to run this process.
