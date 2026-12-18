@@ -6,7 +6,7 @@
 
 * **Linux** is a highly secure, flexible, and **open-source operating system (OS)** originally based on the principles of Unix.
 
-* **Open-Source**: This means the source code is completely open to the public. Anyone can freely view, modify, customize, use, and contribute to its ongoing development. 
+* **Open-Source**: This means the source code is completely open to the public. Anyone can freely view, modify, customize, use, and contribute to its ongoing development.
 
 * **Operating System (OS)**: An OS acts as a core interface between the user and the computer hardware. It manages system resources, handles communication, and allows users to download, install, and run various software applications.
 
