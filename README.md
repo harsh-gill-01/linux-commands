@@ -2,7 +2,7 @@
 
 ## WHAT IS LINUX? ##
 
-**DEFINITION:**
+**DEFINITION:*
 
 * **Linux** is a highly secure, flexible, and **open-source operating system (OS)** originally based on the principles of Unix.
 
