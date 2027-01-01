@@ -3544,6 +3544,38 @@ Big companies like **Google** run thousands of **servers** at the same time. The
 
 ---
 
+* We can also use `sudo traceroute -n -T -p 443 google.com` command. This command helps us to to see the ip of the server. In this case, we are asking it to trace the route to the google's web server `443`. We can also use this command to trace the exact server, as we did with 443 web server of google.
+
+**THE FLAGS:**
+
+* sudo - sudo helps us to see the routers information that are not shown by the system to non root permissions.
+
+* -n - To see the numeric name e.g. ip of the server to which we will connect.
+
+* -T - This is the flag for TCP connections. This is because, tcp connections helps us to see the ip of the routers and also, tcp connections are used when we are tracing https websites, ssh etc.
+
+* -p - We write -p flag here because, we write the port number 443 here. If we don't write -p flag here then, it will give us error.
+
+**SYNTAX:**
+
+* `sudo traceroute -n -T -p <port> <website_name>`
+
+**EXAMPLE:**
+
+* `sudo traceroute -n -T -p 443 google.com`
+
+```bash
+sudo traceroute -n -T -p 443 google.com
+```
+
+**EXAMPLE OUTPUT:**
+
+<img width="400" alt="image" src="https://github.com/user-attachments/assets/3e51c4de-88ef-40d9-b84a-434662e4cb9f" />
+
+* You can clearly see that it shows the ip of the server and time in ms also.
+
+---
+
 **Real World Uses of traceroute:**
 
 In real-world IT jobs, engineers use traceroute like a traffic detective to check if there is any problem while connecting to a website or server:
