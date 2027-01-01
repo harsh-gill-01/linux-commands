@@ -3732,6 +3732,67 @@ Press `O` top open order of fields, type your desired column letters (such as `L
 
 ---
 
+**Important Command:**
+
+* We can use `sudo mtr -n -r -c 6 -T -P 443 github.com` command to make a real world report.
+
+**Scenario:** Suppose, you are working in a company you traced the hops with mtr command and then, saw that there is loss of packets. Whenever this thing happens, a proof report to the company and internet service provider is necessary to troubleshoot and check the internet router on which packets are losing. Now, you can create a proof file with the command and send it to them. You will send fake packets (data) to the server of your company's website and record in a table or a file by redirecting data using (>). It takes 5-10s generally to create the table for you.
+
+**SYNTAX:**
+
+* `sudo mtr -n -r -c <packets_number> -T -P <port> <website_name>`
+
+**The flags:**
+
+* -n - To see the ip of the server.
+
+* -r - To make a report table.
+
+* -c <packets_number> - To send packets to the server.
+
+* -T - For TCP connections.
+
+* -P - To describe port number.
+
+
+**EXAMPLE:**
+
+* `sudo mtr -n -r -c 6 -T -P 443 github.com`
+
+
+```bash
+sudo mtr -n -r -c 6 -T -P 443 github.com
+```
+
+**EXAMPLE OUTPUT:**
+
+<img width="400" alt="image" src="https://github.com/user-attachments/assets/371f9969-4a30-4068-81b9-a89c1a8d3273" />
+
+* You can clearly see that it has created a table for us. There was packet loss issue there with me,so that's why there are o packet loss and good internet speed.😁 The `135.235.149.144` number is the ip of the one of the server's of github.
+
+
+* Redirecting the report directly in a file.
+
+**SYNTAX:**
+
+* `sudo mtr -n -r -c <packet_number -T -P 443 <website_name> > <file_name>`
+
+* Syntax is same btw, just add > sign and write file name at the last.
+
+**EXAMPLE:**
+
+* `sudo mtr -n -r -c 6 -T -P 443 github.com`
+
+```bash
+sudo mtr -n -r -c 6 -T -P 443 github.com
+```
+
+**EXAMPLE OUTPUT:**
+
+<img width="400" alt="image" src="https://github.com/user-attachments/assets/1764ab50-f65f-4a39-afc3-9a66ca796149" />
+
+---
+
 **Real-World Uses of `mtr`:**
 
 In real-world IT and Cloud jobs, engineers use mtr whenever users complain about slow apps or unstable connections:
